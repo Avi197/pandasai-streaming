@@ -1,0 +1,57 @@
+name: cust_info
+source:
+  type: postgres
+  connection:
+    host: localhost
+    port: 5432
+    database: mydb
+    user: myuser
+    password: mypass
+  table: sale_cust_info
+description: "\
+Below is the list of fields from the `sale_cust_info` mapping and their descriptions:\n
+username: Customer’s login name\n
+fullname: Customer’s full name; search approximately with SQL: WHERE fullname LIKE '%<name>%'\n
+date_of_birth: Customer’s date of birth\n
+province_name: Province/city where the customer resides\n
+district_name: District where the customer resides\n
+sex: Customer’s gender\n
+acctno: Customer’s account number\n
+type: Account type\n
+acctno_type: Combination of account number and account type\n
+custid: Customer ID\n
+user_id: User ID\n
+contract_status: Contract status: 'completed', 'contractive' (in progress), or 'undefined'\n
+open_date_custid: Account opening date\n
+signature_status: Signature authentication status\n
+order_status: Order status: 'active' or 'pending'\n
+pro_investor_flag: Professional investor flag\n
+active_flag: Account active status\n
+ihc_status: IHCW completion: 'R' (rejected), 'S' (submitted), 'I' (not submitted), or null (not started)\n
+fee_rate: Base trading fee rate\n
+fee_rate_fix: Tiered base trading fee rate\n
+trading_fee: Trading fee\n
+nav: Customer’s net asset value (NAV); use this field for asset queries\n
+nav_dlife: NAV of DLife portfolio\n
+nav_dsip: NAV of DSIP portfolio\n
+nav_dstock: NAV of DStock portfolio\n
+avg_90days_dstock: 90-day average NAV of DStock\n
+avg_90days_nav: 90-day average NAV\n
+avg_90days_match_value: 90-day average matched order value\n
+roi: Current return on investment\n
+avg_90days_roi: 90-day average ROI\n
+roi_ta_smart: ROI per TA Smart\n
+debt_margin: Margin loan balance\n
+avg_90days_debt_amt: 90-day average debt balance\n
+debt_rate: Debt interest rate\n
+rtt: RTT\n
+pct_nav_change: NAV change percentage from the previous day\n
+in_amt: Amount deposited\n
+out_amt: Amount withdrawn\n
+net_amt: Net deposit-withdrawal amount\n
+total_cash_amt: Total cash balance\n
+total_dmoney_amt: Term loan amount owned by the customer\n
+total_dcash_amt: Overnight loan amount owned by the customer\n
+
+"
+
