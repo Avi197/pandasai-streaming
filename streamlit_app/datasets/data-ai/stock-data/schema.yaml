@@ -1,0 +1,37 @@
+name: stock_cust_owned
+source:
+  type: postgres
+  connection:
+    host: localhost
+    port: 5432
+    database: mydb
+    user: myuser
+    password: mypass
+  table: stock_data
+description: "\
+This is the table stock_data contain information about stock asset of a customer
+• acct_no (STRING): the customer’s account number.\n
+• type (STRING): the account type.\n
+• cust_id (STRING): the unique customer ID.\n
+• user_id (STRING): the internal user identifier.\n
+• full_name (STRING): the customer’s full name.\n
+• symbol (STRING): a 3-letter uppercase stock ticker.\n
+• sector (STRING): the industry sector of each symbol; you can compute sector weight as COUNT(DISTINCT symbol WHERE sector = '<sector>') / COUNT(DISTINCT symbol).\n
+• total_quantity (NUMBER): total shares held.\n
+• trade_quantity (NUMBER): available shares.\n
+• cost_price (NUMBER): purchase cost per unit.\n
+• market_price (NUMBER): current market price.\n
+• cost_value (NUMBER): precomputed total cost (total_quantity × cost_price).\n
+• market_value (NUMBER): precomputed total market value (total_quantity × market_price).\n
+• pnl (NUMBER): precomputed profit/loss (market_value − cost_value).\n
+• pnl_ratio (NUMBER): precomputed percentage return ((market_value − cost_value) / cost_value × 100).\n
+• deposit_quantity (NUMBER): pending deposit shares.\n
+• pending_quantity (NUMBER): pending trade shares.\n
+• t1 (NUMBER): T+1 settlement pending.\n
+• t2 (NUMBER): T+2 settlement pending.\n
+• ca_receiving (NUMBER): corporate actions pending.\n
+• mortage_quantity (NUMBER): mortgaged shares.\n
+• transfer_quantity (NUMBER): shares pending transfer.\n
+• withdraw_quantity (NUMBER): shares pending withdrawal.\n
+• total_blocked_quantity (NUMBER): blocked shares.\n
+"
